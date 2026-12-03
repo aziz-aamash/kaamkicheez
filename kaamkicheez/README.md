@@ -5,11 +5,11 @@ A simple static site: one product page with a cash-on-delivery order form, a tha
 ## How an order flows
 
 1. The customer fills in the form (name, phone, city, address).
-2. The order is saved to your **Google Sheet** (via Apps Script, step 2) and the Meta Pixel records a **Purchase**.
+2. The order is saved to your **Google Sheet** (via the Google Form, step 2) and the Meta Pixel records a **Purchase**.
 3. The thank-you page shows a big **"Confirm on WhatsApp"** button with the full order pre-written. When the customer taps Send, you get the order on **0312-4993886**, and that's your confirmation.
 4. You place the order on Markaz, then update the **Status** column in the sheet.
 
-> Even if the Google Sheet isn't set up yet, orders still reach you through the WhatsApp button.
+> Orders also reach you through the WhatsApp button, so you have two copies of every confirmed order.
 
 ## Files
 
@@ -48,19 +48,15 @@ Put these files in `images/` (square, ~1000×1000, JPG):
 
 Until then, a placeholder picture shows.
 
-## Step 2: Google Sheet for orders (10 min, free)
+## Step 2: Google Sheet for orders ✅ (done with a Google Form)
 
-1. Create a new Google Sheet named **Kaam Ki Cheez Orders**.
-2. **Extensions → Apps Script**. Delete what's there and paste everything from `apps-script/Code.gs`.
-3. Optional: set `NOTIFY_EMAIL` to your Gmail for an email on every order.
-4. **Deploy → New deployment → type: Web app**
-   - Execute as: **Me**
-   - Who has access: **Anyone**
-5. Authorize when asked, then copy the **Web app URL** (ends in `/exec`).
-6. Paste it into `config.js` → `orderEndpoint: "https://script.google.com/macros/s/…/exec"`.
-7. Test: open the URL in a browser. It should say `"Order endpoint is live."`
+Orders are saved through the Google Form **"Kaam Ki Cheez Orders"** into the Sheet **"Kaam Ki Cheez - Website Orders"** (both in your Google Drive). No script, no permission popup.
 
-The sheet creates an **Orders** tab with a Status dropdown: New → Confirmed → Placed on Markaz → Shipped → Delivered / Returned / Cancelled / Fake.
+- The form's link and field IDs are in `config.js` → `orderForm`. Don't change the form's questions, or the IDs will break.
+- In the Sheet you can add your own columns **to the right** of the form columns (e.g. Status, Markaz order #, Tracking). The form never overwrites them.
+- Keep the form **published**, with responders set to "Anyone with the link".
+
+*(The old Apps Script method in `apps-script/` still works if you ever want it. Set `orderEndpoint` in `config.js`.)*
 
 ## Step 3: Meta Pixel
 

@@ -9,8 +9,23 @@ window.KKC = {
   whatsapp: "923124993886",
   whatsappDisplay: "0312-4993886",
 
-  // Paste your Google Apps Script Web App URL here (see README step 2).
-  // Leave empty and orders will still go through WhatsApp only.
+  // Orders are saved through this Google Form into the Sheet
+  // "Kaam Ki Cheez - Website Orders" (Google Drive). No script or permission popup needed.
+  orderForm: {
+    action: "https://docs.google.com/forms/d/e/1FAIpQLScw195IM4v0JEK2cSk3PuQa8ps-n8dMv9niQTSEK9mTox3vsQ/formResponse",
+    fields: {
+      orderId: "entry.1802394033",
+      name:    "entry.1896462607",
+      phone:   "entry.2027485748",
+      city:    "entry.1888217380",
+      address: "entry.2009979798",
+      package: "entry.666656252",
+      total:   "entry.616415152",
+      source:  "entry.810312790"
+    }
+  },
+
+  // Optional: Google Apps Script Web App URL (old method, see README). Leave empty.
   orderEndpoint: "",
 
   // Paste your Meta (Facebook) Pixel ID here (see README step 3).

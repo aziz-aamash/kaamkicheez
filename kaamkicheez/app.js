@@ -199,12 +199,29 @@
       location.href = "thank-you.html";
     }
 
-    if (!C.orderEndpoint) { done(); return; }
+    var sends = [];
 
-    // text/plain avoids a CORS preflight with Google Apps Script
+    // 1) Google Form → Sheet "Kaam Ki Cheez - Website Orders"
+    if (C.orderForm && C.orderForm.action) {
+      var F = C.orderForm.fields, body = new URLSearchParams();
+      body.append(F.orderId, order.orderId);
+      body.append(F.name, order.name);
+      body.append(F.phone, "'" + order.phone); // keep the leading 0 in Sheets
+      body.append(F.city, order.city);
+      body.append(F.address, order.address);
+      body.append(F.package, order.package + " (" + order.product + ")");
+      body.append(F.total, String(order.total));
+      body.append(F.source, [order.source, order.campaign].filter(Boolean).join(" / ") || "direct");
+      sends.push(fetch(C.orderForm.action, { method: "POST", mode: "no-cors", body: body }).catch(function () {}));
+    }
+
+    // 2) Optional Apps Script endpoint (text/plain avoids a CORS preflight)
+    if (C.orderEndpoint) {
+      sends.push(fetch(C.orderEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) }).catch(function () {}));
+    }
+
+    if (!sends.length) { done(); return; }
     var timer = setTimeout(done, 6000); // never leave the customer stuck
-    fetch(C.orderEndpoint, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(order) })
-      .catch(function () {})
-      .then(function () { clearTimeout(timer); done(); });
+    Promise.all(sends).then(function () { clearTimeout(timer); done(); });
   });
 })();
