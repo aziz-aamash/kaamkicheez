@@ -121,7 +121,7 @@
     check("city", !!citySel.value);
     if (citySel.value === "__other") check("otherCity", data.city.length >= 3);
     else setInvalid("otherCity", false);
-    check("address", data.address.length >= 12);
+    check("address", data.address.length >= 3); // any address is fine, no house/street number required
     if (first) {
       var el = document.querySelector('.field[data-f="' + first + '"] input, .field[data-f="' + first + '"] select, .field[data-f="' + first + '"] textarea');
       if (el) { el.focus(); el.scrollIntoView({ block: "center", behavior: "smooth" }); }
@@ -212,7 +212,7 @@
       body.append(F.package, order.package + " (" + order.product + ")");
       body.append(F.total, String(order.total));
       body.append(F.source, [order.source, order.campaign].filter(Boolean).join(" / ") || "direct");
-      sends.push(fetch(C.orderForm.action, { method: "POST", mode: "no-cors", body: body }).catch(function () {}));
+      sends.push(fetch(C.orderForm.action, { method: "POST", mode: "no-cors", body: body, keepalive: true }).catch(function () {}));
     }
 
     // 2) Optional Apps Script endpoint (text/plain avoids a CORS preflight)

@@ -6,10 +6,10 @@ A simple static site: one product page with a cash-on-delivery order form, a tha
 
 1. The customer fills in the form (name, phone, city, address).
 2. The order is saved to your **Google Sheet** (via the Google Form, step 2) and the Meta Pixel records a **Purchase**.
-3. The thank-you page shows a big **"Confirm on WhatsApp"** button with the full order pre-written. When the customer taps Send, you get the order on **0312-4993886**, and that's your confirmation.
-4. You place the order on Markaz, then update the **Status** column in the sheet.
+3. The customer sees a thank-you page with their order summary. (No WhatsApp confirmation step. Customers can still message you with the WhatsApp chat button.)
+4. You check the Sheet, place the order on Markaz, then update the **Status** column.
 
-> Orders also reach you through the WhatsApp button, so you have two copies of every confirmed order.
+> The Google Sheet is the only place orders are saved, so keep the Google Form published.
 
 ## Files
 
