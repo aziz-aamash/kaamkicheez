@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /thank-you
+Disallow: /apps-script/
+Disallow: /README.md
+
+Sitemap: https://www.kaamkicheez.store/sitemap.xml
