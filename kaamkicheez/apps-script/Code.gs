@@ -1,9 +1,11 @@
 /**
  * Kaam Ki Cheez: order receiver (Google Apps Script)
  * Saves every website order into the "Orders" sheet and emails you a copy.
- * Setup: see README.md, step 2.
+ * Setup: see README.md, step 2. Works as a standalone script (uses SPREADSHEET_ID)
+ * or bound to the sheet (leave SPREADSHEET_ID empty).
  */
 
+var SPREADSHEET_ID = "1BlmYFhZi2uIgcsAG1tnTJiBLxTbHYMfRMfo91IQKP9g"; // "Kaam Ki Cheez Orders" sheet
 var SHEET_NAME = "Orders";
 var NOTIFY_EMAIL = ""; // optional: your email for an order alert, e.g. "you@gmail.com"
 
@@ -13,8 +15,13 @@ var HEADERS = [
   "Courier / tracking", "Notes", "UTM source", "UTM campaign", "Page"
 ];
 
+// Run this once from the editor to create the Orders tab and approve permissions
+function setup() {
+  getSheet_();
+}
+
 function getSheet_() {
-  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var ss = SPREADSHEET_ID ? SpreadsheetApp.openById(SPREADSHEET_ID) : SpreadsheetApp.getActiveSpreadsheet();
   var sh = ss.getSheetByName(SHEET_NAME) || ss.insertSheet(SHEET_NAME);
   if (sh.getLastRow() === 0) {
     sh.appendRow(HEADERS);
@@ -52,7 +59,7 @@ function doPost(e) {
     if (NOTIFY_EMAIL) {
       MailApp.sendEmail(
         NOTIFY_EMAIL,
-        "🛒 New order " + o.orderId + " · " + o.package + " · Rs " + o.total,
+        "New order " + o.orderId + " - " + o.package + " - Rs " + o.total,
         "Name: " + o.name + "\nPhone: " + o.phone + "\nCity: " + o.city + "\nAddress: " + o.address +
         "\n\nPackage: " + o.package + "\nTotal (COD): Rs " + o.total +
         "\n\nWhatsApp the customer: https://wa.me/92" + String(o.phone).replace(/^0/, "")
