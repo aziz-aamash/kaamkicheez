@@ -42,8 +42,8 @@ Brand colours: green `#1f7a4d`, dark green `#155c39`, yellow `#f4b740`, text `#1
 
 Put these files in `images/` (square, ~1000×1000, JPG):
 
-- `product-1.jpg` … `product-4.jpg`: product photos (use Markaz's **Download Media** button, or your own photos from the test order, which look more real)
-- `before.jpg`, `after.jpg`: a fuzzy sweater, then the same sweater after use
+- `product-1.jpg` … `product-6.jpg`: **added** (from the Markaz supplier listing). Swap in your own photos from the test order when you can, since real photos convert better
+- `before-after.jpg`: **added** (crop from the supplier image). Replace with your own before/after shot later
 - `demo.mp4` (optional): a short phone video. The "How it works" section appears automatically when this file exists.
 
 Until then, a placeholder picture shows.

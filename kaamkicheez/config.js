@@ -15,7 +15,7 @@ window.KKC = {
 
   // Paste your Meta (Facebook) Pixel ID here (see README step 3).
   // Leave empty to turn tracking off.
-  metaPixelId: "",
+  metaPixelId: "1494000882873805", // "Kaam Ki Cheez Pixel" in Meta Events Manager
 
   currency: "PKR",
 
