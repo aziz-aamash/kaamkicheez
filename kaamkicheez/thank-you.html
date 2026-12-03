@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Order received · Kaam Ki Cheez</title>
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <meta name="theme-color" content="#1f7a4d" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="config.js"></script>
+  <script src="common.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="wrap">
+      <a class="logo" href="/"><img class="logo-img" src="images/logo.svg" alt="Kaam Ki Cheez" width="188" height="38" /></a>
+    </div>
+  </header>
+
+  <main class="wrap ty">
+    <div class="ty-icon">✓</div>
+    <h1>Shukriya! Order mil gaya 🎉</h1>
+    <p class="sub">Your order is received. <b>One last step:</b> confirm it on WhatsApp so we can ship it.</p>
+
+    <div class="order-box">
+      <p class="ty-warning">⚠️ <b>Orders confirmed on WhatsApp ship first.</b> Tap the green button below and press <b>Send</b>. It takes 5 seconds.</p>
+      <a class="btn btn-wa" id="waConfirm" href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 32 32" width="22" height="22" fill="#fff"><path d="M16 3C9 3 3.4 8.6 3.4 15.6c0 2.5.7 4.9 2 7L3 29l6.6-2.3c2 1.1 4.2 1.7 6.4 1.7 7 0 12.6-5.6 12.6-12.6S23 3 16 3z"/></svg>
+        Confirm on WhatsApp
+      </a>
+
+      <h3 style="margin:22px 0 8px">Order summary</h3>
+      <div class="summary" id="tySummary"><div><span>Loading…</span><span></span></div></div>
+      <p class="form-note">Pay cash to the rider on delivery · 3–5 working days.<br>Questions? WhatsApp <a data-wa href="#"><span data-wa-number></span></a></p>
+    </div>
+
+    <a class="btn btn-outline" href="/" style="max-width:520px;margin:0 auto">← Back to store</a>
+  </main>
+
+  <script>
+    (function () {
+      var o = null;
+      try { o = JSON.parse(sessionStorage.getItem("kkc_order") || "null"); } catch (e) {}
+      var box = document.getElementById("tySummary");
+      var wa = document.getElementById("waConfirm");
+      if (!o) {
+        box.innerHTML = "<div><span>We couldn't load your order details on this screen.</span></div>";
+        wa.href = kkcWaLink("Assalam o Alaikum! Maine Kaam Ki Cheez website par order kiya hai, please confirm kar dein.");
+        return;
+      }
+      function row(k, v) { var d = document.createElement("div"); var a = document.createElement("span"); var b = document.createElement("span"); a.textContent = k; b.textContent = v; d.appendChild(a); d.appendChild(b); return d; }
+      box.innerHTML = "";
+      box.appendChild(row("Order #", o.orderId));
+      box.appendChild(row("Product", o.package));
+      box.appendChild(row("Name", o.name));
+      box.appendChild(row("Phone", o.phone));
+      box.appendChild(row("City", o.city));
+      var t = row("Total (COD)", kkcRs(o.total)); t.className = "total"; box.appendChild(t);
+
+      var msg =
+        "Assalam o Alaikum! Main apna order confirm karna chahta/chahti hoon ✅\n\n" +
+        "Order #: " + o.orderId + "\n" +
+        "Product: " + o.package + "\n" +
+        "Total: " + kkcRs(o.total) + " (Cash on Delivery)\n\n" +
+        "Name: " + o.name + "\n" +
+        "Phone: " + o.phone + "\n" +
+        "City: " + o.city + "\n" +
+        "Address: " + o.address;
+      wa.href = kkcWaLink(msg);
+    })();
+  </script>
+</body>
+</html>
