@@ -1,7 +1,7 @@
 /* Product page: gallery, packages, order form, submission */
 (function () {
   var C = window.KKC;
-  var P = C.product;
+  var P = (window.KKC_PAGE && C.products[window.KKC_PAGE]) || C.product;
 
   var CITIES = [
     "Karachi", "Lahore", "Islamabad", "Rawalpindi", "Faisalabad", "Multan", "Peshawar", "Quetta",

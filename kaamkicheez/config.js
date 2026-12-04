@@ -34,16 +34,45 @@ window.KKC = {
 
   currency: "PKR",
 
-  // Product on sale right now
-  product: {
-    sku: "KKC-LINT-01",
-    name: "Rechargeable Lint Remover",
-    packages: [
-      // compareAt = honest "bought separately" price only. Never put a fake "was" price.
-      { id: "single", label: "1 Lint Remover", qty: 1, price: 1799, compareAt: null, tag: "" },
-      { id: "double", label: "2 Lint Removers", qty: 2, price: 2999, compareAt: 3598, tag: "Best value · save Rs 599" }
-    ]
+  // All products in the shop. Each product page sets window.KKC_PAGE to one of these keys.
+  // compareAt = honest "bought separately" price only. Never put a fake "was" price.
+  products: {
+    lint: {
+      sku: "KKC-LINT-01",
+      name: "Rechargeable Lint Remover",
+      url: "/",
+      image: "images/product-1.jpg",
+      blurb: "Sweaters, shawls aur kambal se roein seconds mein saaf.",
+      packages: [
+        { id: "single", label: "1 Lint Remover", qty: 1, price: 1799, compareAt: null, tag: "" },
+        { id: "double", label: "2 Lint Removers", qty: 2, price: 2999, compareAt: 3598, tag: "Best value · save Rs 599" }
+      ]
+    },
+    vacuum: {
+      sku: "KKC-VAC-01",
+      name: "3-in-1 Portable Vacuum Cleaner",
+      url: "/vacuum-cleaner",
+      image: "images/vacuum-1.jpg",
+      blurb: "Car, sofa, keyboard: cordless suction aur blower, aik hi machine.",
+      packages: [
+        { id: "single", label: "1 Vacuum Cleaner", qty: 1, price: 1699, compareAt: null, tag: "" }
+      ]
+    },
+    light: {
+      sku: "KKC-LIGHT-01",
+      name: "Motion Sensor LED Light",
+      url: "/motion-sensor-light",
+      image: "images/light-1.jpg",
+      blurb: "Almari, seedhiyan, kitchen: harkat par khud jal jati hai. No wiring.",
+      packages: [
+        { id: "single", label: "1 Sensor Light", qty: 1, price: 1399, compareAt: null, tag: "" },
+        { id: "double", label: "2 Sensor Lights", qty: 2, price: 2399, compareAt: 2798, tag: "Best value · save Rs 399" }
+      ]
+    }
   },
 
   deliveryText: "Free delivery all over Pakistan · 3–5 working days",
 };
+
+// Backwards compatible: the homepage is the lint remover page.
+window.KKC.product = window.KKC.products.lint;

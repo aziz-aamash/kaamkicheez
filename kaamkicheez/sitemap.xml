@@ -30,4 +30,22 @@
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
+  <url>
+    <loc>https://www.kaamkicheez.store/shop</loc>
+    <lastmod>2026-12-04</lastmod>
+  </url>
+  <url>
+    <loc>https://www.kaamkicheez.store/vacuum-cleaner</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/vacuum-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/vacuum-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/vacuum-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.kaamkicheez.store/motion-sensor-light</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/light-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/light-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/light-3.jpg</image:loc></image:image>
+  </url>
 </urlset>

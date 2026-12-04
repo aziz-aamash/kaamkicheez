@@ -29,7 +29,7 @@
   // ---------- Fill WhatsApp links / numbers / year on every page ----------
   document.addEventListener("DOMContentLoaded", function () {
     document.querySelectorAll("[data-wa]").forEach(function (a) {
-      a.href = kkcWaLink(a.getAttribute("data-wa") || "Assalam o Alaikum! Mujhe " + (C.product ? C.product.name : "product") + " ke baare mein maloomat chahiye.");
+      a.href = kkcWaLink(a.getAttribute("data-wa") || "Assalam o Alaikum! Mujhe " + (((window.KKC_PAGE && C.products && C.products[window.KKC_PAGE]) || C.product || {}).name || "product") + " ke baare mein maloomat chahiye.");
       a.target = "_blank"; a.rel = "noopener";
     });
     document.querySelectorAll("[data-wa-number]").forEach(function (el) { el.textContent = C.whatsappDisplay; });
