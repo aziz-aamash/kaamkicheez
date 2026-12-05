@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://www.kaamkicheez.store/shop</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
   </url>
   <url>
     <loc>https://www.kaamkicheez.store/vacuum-cleaner</loc>
@@ -47,5 +47,13 @@
     <image:image><image:loc>https://www.kaamkicheez.store/images/light-1.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.kaamkicheez.store/images/light-2.jpg</image:loc></image:image>
     <image:image><image:loc>https://www.kaamkicheez.store/images/light-3.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.kaamkicheez.store/soap-dispenser</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/soap-1.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/soap-2.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/soap-3.jpg</image:loc></image:image>
+    <image:image><image:loc>https://www.kaamkicheez.store/images/soap-4.jpg</image:loc></image:image>
   </url>
 </urlset>

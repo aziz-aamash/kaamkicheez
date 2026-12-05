@@ -68,8 +68,22 @@ window.KKC = {
         { id: "single", label: "1 Sensor Light", qty: 1, price: 1399, compareAt: null, tag: "" },
         { id: "double", label: "2 Sensor Lights", qty: 2, price: 2399, compareAt: 2798, tag: "Best value · save Rs 399" }
       ]
+    },
+    soap: {
+      sku: "KKC-SOAP-01",
+      name: "Stainless Steel Soap Dispenser",
+      url: "/soap-dispenser",
+      image: "images/soap-1.jpg",
+      blurb: "Kitchen aur washroom ke liye steel ka premium soap dispenser. Rust-proof.",
+      packages: [
+        { id: "single", label: "1 Soap Dispenser", qty: 1, price: 1299, compareAt: null, tag: "" },
+        { id: "double", label: "2 Soap Dispensers", qty: 2, price: 2299, compareAt: 2598, tag: "Kitchen + washroom · save Rs 299" }
+      ]
     }
   },
+
+  // Order products appear in on the Shop page and "more products" sections
+  shopOrder: ["light", "soap", "vacuum", "lint"],
 
   deliveryText: "Free delivery all over Pakistan · 3–5 working days",
 };

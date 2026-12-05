@@ -4,7 +4,8 @@
   var list = C.products || {};
   document.querySelectorAll("[data-products]").forEach(function (box) {
     var skip = box.getAttribute("data-exclude");
-    Object.keys(list).forEach(function (key) {
+    (C.shopOrder || Object.keys(list)).forEach(function (key) {
+      if (!list[key]) return;
       if (key === skip) return;
       var p = list[key];
       var from = p.packages[0].price;
